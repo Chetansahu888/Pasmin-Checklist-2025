@@ -609,7 +609,9 @@ const AllTasks = () => {
                 <option value="all">All Frequencies</option>
                 <option value="daily">Daily</option>
                 <option value="weekly">Weekly</option>
+                <option value="15-days">15 Days</option>
                 <option value="monthly">Monthly</option>
+                <option value="half-yearly">Half Yearly</option>
               </select>
             </div>
           </div>

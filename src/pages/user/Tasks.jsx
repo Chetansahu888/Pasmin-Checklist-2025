@@ -249,8 +249,10 @@ const UserTasks = () => {
                 <option value="daily">Daily</option>
                 <option value="weekly">Weekly</option>
                 <option value="fortnightly">Fortnightly</option>
+                <option value="15-days">15 Days</option>
                 <option value="monthly">Monthly</option>
                 <option value="quarterly">Quarterly</option>
+                <option value="half-yearly">Half Yearly</option>
                 <option value="yearly">Yearly</option>
               </select>
             </div>

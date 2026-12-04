@@ -146,6 +146,19 @@ const addMonths = (date, months) => {
   return newDate;
 };
 
+const addMonthsClamped = (date, months) => {
+  const targetMonthIndex = date.getMonth() + months;
+  const targetYear = date.getFullYear() + Math.floor(targetMonthIndex / 12);
+  const normalizedMonth = ((targetMonthIndex % 12) + 12) % 12;
+  const maxDay = new Date(targetYear, normalizedMonth + 1, 0).getDate();
+  return new Date(targetYear, normalizedMonth, Math.min(date.getDate(), maxDay));
+};
+
+const parseDDMMYYYY = (dateStr) => {
+  const [day, month, year] = dateStr.split('/').map(Number);
+  return new Date(year, month - 1, day);
+};
+
 const addYears = (date, years) => {
   const newDate = new Date(date);
   newDate.setFullYear(newDate.getFullYear() + years);
@@ -168,8 +181,10 @@ export default function AssignTask() {
     { value: "daily", label: "Daily" },
     { value: "weekly", label: "Weekly" },
     { value: "fortnightly", label: "Fortnightly" },
+    { value: "15-days", label: "15 Days" },
     { value: "monthly", label: "Monthly" },
     { value: "quarterly", label: "Quarterly" },
+    { value: "half-yearly", label: "Half Yearly" },
     { value: "yearly", label: "Yearly" },
     { value: "end-of-1st-week", label: "End of 1st Week" },
     { value: "end-of-2nd-week", label: "End of 2nd Week" },
@@ -437,6 +452,12 @@ export default function AssignTask() {
       alert(`The selected date (${startDateStr}) is not in the Working Day Calendar. The next available working day will be used instead: ${futureDates[0]}`);
     }
 
+    const advanceToTargetDate = (targetDate, currentIndex) => {
+      const targetDateStr = formatDateToDDMMYYYY(targetDate);
+      const nextIndex = findClosestWorkingDayIndex(futureDates, targetDateStr);
+      return nextIndex !== -1 && nextIndex > currentIndex ? nextIndex : futureDates.length;
+    };
+
     const tasks = [];
 
     if (formData.frequency === "one-time") {
@@ -504,6 +525,13 @@ export default function AssignTask() {
             }
             break;
           }
+          case "15-days": {
+            currentIndex = advanceToTargetDate(
+              addDays(parseDDMMYYYY(taskDateStr), 15),
+              currentIndex
+            );
+            break;
+          }
           case "monthly": {
             const [taskDay3, taskMonth3, taskYear3] = taskDateStr.split('/').map(Number);
             const currentDate3 = new Date(taskYear3, taskMonth3 - 1, taskDay3);
@@ -530,6 +558,13 @@ export default function AssignTask() {
             } else {
               currentIndex = futureDates.length;
             }
+            break;
+          }
+          case "half-yearly": {
+            currentIndex = advanceToTargetDate(
+              addMonthsClamped(parseDDMMYYYY(taskDateStr), 6),
+              currentIndex
+            );
             break;
           }
           case "yearly": {

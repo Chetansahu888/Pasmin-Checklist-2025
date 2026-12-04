@@ -4,8 +4,11 @@ const TELEGRAM_GROUP_ID = "-1003616378623";
 const FREQ_LABELS = {
   daily: "📆 Daily (Rozana)",
   weekly: "📅 Weekly",
+  fortnightly: "📆 Fortnightly",
+  "15-days": "📆 15 Days",
   monthly: "🗓️ Monthly",
   quarterly: "📊 Quarterly",
+  "half-yearly": "📅 Half Yearly",
   yearly: "🎯 Yearly",
   "end-of-week": "🏁 End of Week",
 };
